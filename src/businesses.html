@@ -1,0 +1,120 @@
+<!--{"title": "Small Businesses · BoardPositions.com", "description": "Build a 3-seat advisory board for your small business or book a one-time decision room.", "nav": "businesses", "scripts": ["builder.js"]}-->
+<section class="page-hero">
+  <div class="wrap full">
+    <p class="eyebrow">For small businesses</p>
+    <h1>Stop making every $100,000 decision alone.</h1>
+    <p class="lede">Design your three-seat advisory board below, see suggested honoraria and fees upfront, and send us your brief to start matching.</p>
+  </div>
+</section>
+
+<section class="tight" id="build">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Interactive board builder</p>
+      <h2>Preview your board seats and estimated cost.</h2>
+    </div>
+
+    <div class="tool-grid">
+      <form class="panel" id="builder">
+        <div class="field">
+          <label for="b-ind">Industry</label>
+          <select id="b-ind" name="industry">
+            <option>Food &amp; hospitality</option>
+            <option>Home &amp; field services</option>
+            <option>Healthcare &amp; clinics</option>
+            <option>Professional services</option>
+            <option>Construction &amp; trades</option>
+            <option>Retail &amp; e-commerce</option>
+            <option>Manufacturing</option>
+            <option>Other</option>
+          </select>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="b-rev">Annual revenue</label>
+            <select id="b-rev" name="revenue">
+              <option value="1">Under $500k</option>
+              <option value="2" selected>$500k – $2M</option>
+              <option value="3">$2M – $10M</option>
+              <option value="4">$10M+</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="b-team">Team size</label>
+            <select id="b-team" name="team">
+              <option>1–5</option>
+              <option selected>6–20</option>
+              <option>21–75</option>
+              <option>75+</option>
+            </select>
+          </div>
+        </div>
+
+        <fieldset class="field" id="b-chal">
+          <legend>Top challenges (pick up to 3)</legend>
+          <div class="chips">
+            <label class="chip"><input type="checkbox" value="cash" checked><span>Pricing &amp; cash flow</span></label>
+            <label class="chip"><input type="checkbox" value="sales" checked><span>Sales &amp; pipeline</span></label>
+            <label class="chip"><input type="checkbox" value="marketing"><span>Marketing &amp; brand</span></label>
+            <label class="chip"><input type="checkbox" value="people"><span>Hiring &amp; managers</span></label>
+            <label class="chip"><input type="checkbox" value="ops"><span>Systems &amp; ops</span></label>
+            <label class="chip"><input type="checkbox" value="expand"><span>Second location</span></label>
+            <label class="chip"><input type="checkbox" value="tech"><span>Software &amp; tech</span></label>
+            <label class="chip"><input type="checkbox" value="capital"><span>Loans &amp; capital</span></label>
+            <label class="chip"><input type="checkbox" value="exit"><span>Succession &amp; exit</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="field">
+          <legend>Meeting format</legend>
+          <div class="chips">
+            <label class="chip"><input type="radio" name="fmt" value="room"><span>One-time decision room</span></label>
+            <label class="chip"><input type="radio" name="fmt" value="lite" checked><span>Quarterly board (4×/yr)</span></label>
+            <label class="chip"><input type="radio" name="fmt" value="monthly"><span>Monthly board (12×/yr)</span></label>
+          </div>
+        </fieldset>
+      </form>
+
+      <div class="panel" aria-live="polite">
+        <div>
+          <p class="eyebrow">Recommended setup</p>
+          <h3 id="r-title">Three-seat advisory board</h3>
+        </div>
+        <div id="r-seats" style="display:grid;gap:10px"></div>
+        <dl class="kv" id="r-cost"></dl>
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+            <span class="eyebrow">Draft seat posting</span>
+            <button class="btn small ghost" type="button" data-copy="r-draft">Copy draft</button>
+          </div>
+          <pre class="draft" id="r-draft"></pre>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="tight" id="decision-room">
+  <div class="wrap tool-grid">
+    <div class="sec-head" style="margin-bottom:0">
+      <p class="eyebrow">Start with one session</p>
+      <h2>Not sure you need a full board? Book a Decision Room.</h2>
+      <p class="lede">Bring one big decision — a lease, a key hire, a pricing overhaul, or an acquisition — to three matched advisors for 60 minutes. $450 flat, no ongoing commitment.</p>
+      <ul class="check-list">
+        <li>We match 3 relevant Atlanta-area advisors to your question</li>
+        <li>You get a structured 1-page pre-read template and 60-minute session</li>
+        <li>If you upgrade to a full board within 30 days, we credit the $450 toward setup</li>
+      </ul>
+    </div>
+
+    <form class="panel" data-intake>
+      <h3>Request your board or Decision Room</h3>
+      <div class="field"><label for="biz-name">Your name &amp; company</label><input id="biz-name" name="name" required placeholder="Alex Rivera · Peachtree Catering"></div>
+      <div class="field"><label for="biz-email">Work email</label><input id="biz-email" name="email" type="email" required placeholder="alex@company.com"></div>
+      <div class="field"><label for="biz-goal">What decision are you working through?</label><textarea id="biz-goal" name="goal" required placeholder="Opening a second location in Q3, or hiring our first general manager..."></textarea></div>
+      <button class="btn" type="submit">Request matching</button>
+      <div class="form-msg" role="status">Thanks — we received your brief and will follow up within 1 business day with initial seat suggestions.</div>
+    </form>
+  </div>
+</section>

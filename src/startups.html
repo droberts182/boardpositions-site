@@ -1,0 +1,78 @@
+<!--{"title": "Startups · BoardPositions.com", "description": "Post a startup advisory seat for free and calculate standard equity & vesting terms.", "nav": "startups", "scripts": ["equity.js"]}-->
+<section class="page-hero">
+  <div class="wrap full">
+    <p class="eyebrow">For startups</p>
+    <h1>Post a startup advisor seat, free.</h1>
+    <p class="lede">Early-stage founders shouldn't pay thousands to find an operator who can open doors to your first ten customers. Post an equity-compensated seat at $0.</p>
+  </div>
+</section>
+
+<section class="tight" id="equity">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Equity &amp; vesting calculator</p>
+      <h2>Standard advisor equity benchmarks.</h2>
+    </div>
+
+    <div class="tool-grid">
+      <form class="panel" id="equity-calc">
+        <div class="field">
+          <label for="eq-stage">Company stage</label>
+          <select id="eq-stage">
+            <option value="idea">Idea / pre-product</option>
+            <option value="preseed" selected>Pre-seed (first customers)</option>
+            <option value="seed">Seed (post-revenue)</option>
+            <option value="seriesa">Series A+</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="eq-level">Advisor commitment</label>
+          <select id="eq-level">
+            <option value="standard">Standard (~2 hrs/month, quarterly meetings)</option>
+            <option value="strategic" selected>Strategic (~4 hrs/month, warm intros + monthly check-ins)</option>
+            <option value="expert">Deep expert (~6–8 hrs/month, hands-on GTM or technical)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="eq-months">Vesting schedule</label>
+          <select id="eq-months">
+            <option value="12">12 months</option>
+            <option value="24" selected>24 months (standard)</option>
+            <option value="36">36 months</option>
+          </select>
+        </div>
+      </form>
+
+      <div class="panel" aria-live="polite">
+        <p class="eyebrow">Suggested grant</p>
+        <p class="price-num" id="eq-pct">0.40%</p>
+        <dl class="kv">
+          <dt>Schedule</dt><dd id="eq-vest">24 months (3-month cliff)</dd>
+          <dt>Monthly vest</dt><dd id="eq-rate">0.0167% / month</dd>
+          <dt>BoardPositions fee</dt><dd>$0 (free for startups)</dd>
+        </dl>
+        <p class="fine">Benchmark ranges follow standard founder-advisor templates (FAST-style). Always confirm exact option/RSA mechanics with your startup counsel.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="tight" id="post">
+  <div class="wrap tool-grid">
+    <div class="sec-head" style="margin-bottom:0">
+      <p class="eyebrow">Publish a seat</p>
+      <h2>Find the operator who knows your buyer.</h2>
+      <p class="lede">Tell us what seat you're looking to fill. We'll format the listing, share it with relevant operators, and send you vetted introductions.</p>
+    </div>
+
+    <form class="panel" data-intake>
+      <h3>Post a startup seat (free)</h3>
+      <div class="field"><label for="st-name">Founder &amp; startup name</label><input id="st-name" name="name" required placeholder="Jordan Lee · ClinicFlow"></div>
+      <div class="field"><label for="st-email">Email</label><input id="st-email" name="email" type="email" required placeholder="jordan@clinicflow.io"></div>
+      <div class="field"><label for="st-seat">Seat needed &amp; stage</label><input id="st-seat" name="seat" required placeholder="B2B Healthcare Sales Advisor · Pre-seed"></div>
+      <div class="field"><label for="st-desc">What will this advisor help you accomplish in 6 months?</label><textarea id="st-desc" name="desc" required placeholder="Close our first 10 independent PT clinics and refine pricing..."></textarea></div>
+      <button class="btn" type="submit">Post startup seat, free</button>
+      <div class="form-msg" role="status">Seat submitted! We'll review your listing and reach out within 1 business day.</div>
+    </form>
+  </div>
+</section>

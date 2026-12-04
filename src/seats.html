@@ -1,0 +1,30 @@
+<!--{"title": "Open Seats · BoardPositions.com", "description": "Browse example open advisory board seats in Atlanta and beyond.", "nav": "seats", "scripts": ["seats.js"]}-->
+<section class="page-hero">
+  <div class="wrap full">
+    <p class="eyebrow">Open seats</p>
+    <h1>Companies looking for an advisor right now.</h1>
+    <p class="lede">Every seat below shows the company stage, focus area, and honorarium or equity upfront. Example listings — real seats are shared after a quick intake.</p>
+  </div>
+</section>
+
+<section class="tight">
+  <div class="wrap">
+    <div class="filter-bar">
+      <button class="filter-btn" type="button" data-seat-type="all" aria-pressed="true">All</button>
+      <button class="filter-btn" type="button" data-seat-type="business" aria-pressed="false">Small businesses</button>
+      <button class="filter-btn" type="button" data-seat-type="startup" aria-pressed="false">Startups</button>
+      <select class="search-in" id="seat-role" aria-label="Filter by role" style="min-width:160px">
+        <option value="all">All roles</option>
+        <option value="finance">Finance</option>
+        <option value="operations">Operations</option>
+        <option value="sales">Sales</option>
+        <option value="marketing">Marketing</option>
+        <option value="technology">Technology</option>
+      </select>
+      <input class="search-in" id="seat-search" type="search" placeholder="Search seats or cities..." aria-label="Search seats">
+      <span class="fine mono" id="seat-count" style="margin-left:auto"></span>
+    </div>
+
+    <div class="grid-2" id="seats-list"></div>
+  </div>
+</section>
