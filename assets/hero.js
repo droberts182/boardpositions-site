@@ -1,163 +1,67 @@
-/* Home hero: interactive boardroom simulation.
-   Switchable example boards with SVG connection lines, sequential advisor quotes, and owner decision. */
+/* Interactive Decision Brief Dossier on the Editorial Home Hero */
 (function () {
-  const fig = document.querySelector(".table-hero");
-  if (!fig) return;
+  const dossier = document.querySelector("[data-dossier]");
+  if (!dossier) return;
 
-  const BOARDS = {
-    catering: {
-      q: "Do we open a second kitchen?",
-      meta: "90 min · 3 advisors · West Midtown",
-      owner: "Catering owner",
+  const BRIEFS = {
+    expansion: {
+      tag: "Brief #01 · West Midtown · $2.1M revenue",
+      q: "Should we sign a 5-year lease on a second kitchen?",
       seats: [
-        ["Finance", "Former restaurant-group CFO", "Pricing, cash flow", "Price weddings per guest, not per event."],
-        ["Growth", "Events marketing lead", "Corporate accounts", "Three office lunch accounts would cover the lease."],
-        ["Industry", "Multi-site food operator", "Opened 4 kitchens", "Rent a shared kitchen before you sign anything."],
+        { role: "Finance · Former Hospitality CFO", note: "Model labor-to-revenue at 60% capacity before committing fixed rent." },
+        { role: "Growth · Corporate Events Lead", note: "Lock in 3 recurring office lunch contracts to cover 70% of the lease." },
+        { role: "Operator · 4-Site Food Founder", note: "Test Westside demand in a shared commissary for 90 days first." },
       ],
-      decision: "Test demand in a shared kitchen for 90 days.",
+      decision: "90-day shared-kitchen pilot before signing a 5-year lease.",
+      impact: "Saved $140k in upfront buildout risk while validating corporate demand.",
     },
     hvac: {
-      q: "Can I step off the trucks this year?",
-      meta: "90 min · 3 advisors · Alpharetta",
-      owner: "Contractor owner",
+      tag: "Brief #02 · Alpharetta · 18 technicians",
+      q: "How do I step off the trucks without losing service quality?",
       seats: [
-        ["Operations", "Field-service COO", "Dispatch & software", "Put dispatch on software before you hire a manager."],
-        ["People", "HR director, trades", "Hiring a general manager", "Promote your best tech to field lead first."],
-        ["Finance", "Fractional CFO", "Service contracts", "Maintenance plans will smooth out the slow months."],
+        { role: "Operations · Field-Service COO", note: "Move dispatch and job costing onto software before hiring a GM." },
+        { role: "People · Trades HR Director", note: "Promote your senior tech to field lead with a clear scorecard." },
+        { role: "Finance · Fractional CFO", note: "Bundle annual maintenance plans to smooth out winter cash dips." },
       ],
-      decision: "Hire a general manager in Q3, once dispatch runs itself.",
+      decision: "Software + field lead in Q2; general manager hire in Q3.",
+      impact: "Owner reclaimed 18 hours/week within two quarters.",
     },
-    saas: {
-      q: "Who are our first ten customers?",
-      meta: "60 min monthly · 3 advisors · Midtown",
-      owner: "Founders",
+    succession: {
+      tag: "Brief #03 · Marietta · $4.8M manufacturing",
+      q: "How do we prepare the shop for a management buyout in 24 months?",
       seats: [
-        ["Sales", "B2B sales VP", "First ten customers", "Sell to five clinics you can visit in person."],
-        ["Product", "Product lead, health tech", "Clinic workflows", "Charge from day one, even if it's small."],
-        ["Capital", "Angel investor", "Pre-seed round", "Raise after ten paying clinics, not before."],
+        { role: "Succession · M&A Advisor", note: "Separate owner-dependent sales from repeatable estimating systems." },
+        { role: "Finance · Commercial Banking Vet", note: "Clean up job-level gross margins for SBA 7(a) buyer underwriting." },
+        { role: "Operations · Plant General Manager", note: "Document shop-floor SOPs and cross-train two shift supervisors." },
       ],
-      decision: "Land ten paying clinics before raising.",
+      decision: "24-month margin & SOP cleanup ahead of SBA-backed buyout.",
+      impact: "Increased projected valuation multiple by 0.8× EBITDA.",
     },
   };
 
-  const KEYS = Object.keys(BOARDS);
-  const $ = (id) => document.getElementById(id);
-  const stage = fig.querySelector(".th-stage");
-  const tabs = [...fig.querySelectorAll("[data-board]")];
-  const seats = [...fig.querySelectorAll(".th-seat[data-i]")];
-  const owner = fig.querySelector(".th-owner");
-  const svg = fig.querySelector(".th-links");
-  const say = $("th-say");
-  const sayWho = say.querySelector(".th-say-who");
-  const sayWhat = say.querySelector(".th-say-what");
-  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const NS = "http://www.w3.org/2000/svg";
+  const tabs = [...dossier.querySelectorAll("[data-brief]")];
+  const tagEl = document.getElementById("dos-tag");
+  const qEl = document.getElementById("dos-q");
+  const seatsEl = document.getElementById("dos-seats");
+  const decEl = document.getElementById("dos-dec");
+  const impEl = document.getElementById("dos-imp");
 
-  let run = 0;
-  let pinned = false;
-  let visible = true;
-  let current = KEYS[0];
-
-  const wait = (ms, id) =>
-    new Promise((res, rej) => {
-      const t0 = performance.now();
-      (function tick() {
-        if (id !== run) return rej("cancelled");
-        if (!visible || document.hidden) return setTimeout(tick, 250);
-        if (performance.now() - t0 >= ms) return res();
-        setTimeout(tick, Math.min(60, ms));
-      })();
-    });
-
-  function center(el) {
-    const s = stage.getBoundingClientRect();
-    const r = el.getBoundingClientRect();
-    return { x: r.left - s.left + r.width / 2, y: r.top - s.top + r.height / 2 };
+  function render(key) {
+    const b = BRIEFS[key];
+    if (!b) return;
+    tabs.forEach((t) => t.setAttribute("aria-selected", String(t.dataset.brief === key)));
+    tagEl.textContent = b.tag;
+    qEl.textContent = b.q;
+    seatsEl.innerHTML = b.seats
+      .map(
+        (s) =>
+          `<div class="dos-seat"><span class="role">${s.role}</span><p>${s.note}</p></div>`
+      )
+      .join("");
+    decEl.textContent = b.decision;
+    impEl.textContent = b.impact;
   }
 
-  function drawLines(activeIdx) {
-    if (!svg || !owner) return;
-    svg.innerHTML = "";
-    const o = center(owner);
-    seats.forEach((seat, idx) => {
-      const p = center(seat);
-      const line = document.createElementNS(NS, "line");
-      line.setAttribute("x1", o.x.toFixed(1));
-      line.setAttribute("y1", o.y.toFixed(1));
-      line.setAttribute("x2", p.x.toFixed(1));
-      line.setAttribute("y2", p.y.toFixed(1));
-      if (idx === activeIdx) line.classList.add("active");
-      svg.appendChild(line);
-    });
-  }
-
-  function populate(key) {
-    const b = BOARDS[key];
-    current = key;
-    tabs.forEach((t) => t.setAttribute("aria-selected", String(t.dataset.board === key)));
-    $("th-q").textContent = b.q;
-    $("th-meta").textContent = b.meta;
-    $("th-owner").textContent = b.owner;
-    seats.forEach((el, i) => {
-      const [role, title, focus] = b.seats[i];
-      el.querySelector(".role").textContent = role;
-      el.querySelector("strong").textContent = title;
-      el.querySelector("small").textContent = focus;
-      el.classList.remove("speaking");
-    });
-    drawLines(-1);
-  }
-
-  async function play(key) {
-    const id = ++run;
-    populate(key);
-    const b = BOARDS[key];
-
-    if (!reduce) {
-      seats.forEach((s) => s.classList.add("entering"));
-      await wait(60, id).catch(() => {});
-      if (id !== run) return;
-      seats.forEach((s) => s.classList.remove("entering"));
-    }
-
-    try {
-      await wait(450, id);
-      drawLines(-1);
-      for (let i = 0; i < b.seats.length; i++) {
-        seats.forEach((s, idx) => s.classList.toggle("speaking", idx === i));
-        drawLines(i);
-        sayWho.textContent = b.seats[i][0] + " advisor";
-        sayWhat.textContent = "“" + b.seats[i][3] + "”";
-        await wait(2700, id);
-      }
-      seats.forEach((s) => s.classList.remove("speaking"));
-      drawLines(-1);
-      sayWho.textContent = "Decision";
-      sayWhat.textContent = b.decision;
-      await wait(3200, id);
-
-      if (!pinned) {
-        const next = KEYS[(KEYS.indexOf(key) + 1) % KEYS.length];
-        play(next);
-      }
-    } catch {
-      // Cancelled by tab click
-    }
-  }
-
-  tabs.forEach((tab) => {
-    tab.addEventListener("click", () => {
-      pinned = true;
-      play(tab.dataset.board);
-    });
-  });
-
-  if ("IntersectionObserver" in window) {
-    new IntersectionObserver((entries) => {
-      visible = entries[0].isIntersecting;
-    }).observe(fig);
-  }
-
-  window.addEventListener("resize", () => drawLines(-1));
-  play(current);
+  tabs.forEach((t) => t.addEventListener("click", () => render(t.dataset.brief)));
+  render("expansion");
 })();
